@@ -11,7 +11,14 @@
         <strong>Доска объявлений</strong>
         <nav>
             <a href="{{ url_for('index') }}">Все объявления</a>
-            <a href="{{ url_for('new_ad') }}">Подать объявление</a>
+            {% if current_user %}
+                <a href="{{ url_for('new_ad') }}">Подать объявление</a>
+                <span class="user-pill">{{ current_user.username }}</span>
+                <a href="{{ url_for('logout') }}">Выйти</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Войти</a>
+                <a href="{{ url_for('register') }}">Регистрация</a>
+            {% endif %}
         </nav>
     </header>
 

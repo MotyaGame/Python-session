@@ -42,6 +42,14 @@ nav a:hover {
     text-decoration: underline;
 }
 
+.user-pill {
+    background: #eaeef2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
 .flash-list {
     list-style: none;
     padding: 0;
@@ -88,6 +96,12 @@ nav a:hover {
     text-decoration: none;
 }
 
+.meta {
+    color: #57606a;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
 .price {
     font-size: 18px;
     font-weight: 700;
@@ -115,11 +129,19 @@ nav a:hover {
     background: #fff;
 }
 
+.actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
 .btn {
     background: #0969da;
     color: #ffffff;
     border: none;
-    padding: 10px 16px;
+    padding: 9px 15px;
     border-radius: 8px;
     font: inherit;
     font-weight: 600;
@@ -130,4 +152,22 @@ nav a:hover {
 
 .btn:hover {
     background: #085ec5;
+}
+
+.btn-secondary {
+    background: #eaeef2;
+    color: #24292f;
+}
+
+.btn-secondary:hover {
+    background: #dce2e8;
+}
+
+.btn-danger {
+    background: #cf222e;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background: #b51c27;
 }

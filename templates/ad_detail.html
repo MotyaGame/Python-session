@@ -9,7 +9,18 @@
     {% if ad.category %}
         <p>Категория: <a class="badge" href="{{ url_for('category_ads', category_id=ad.category.id) }}">{{ ad.category.name }}</a></p>
     {% endif %}
+    <p class="meta">Автор: <strong>{{ ad.author.username }}</strong></p>
     <p>{{ ad.description }}</p>
-    <p><a href="{{ url_for('index') }}">← Назад к списку</a></p>
+
+    {% if current_user and current_user.id == ad.user_id %}
+        <div class="actions">
+            <a class="btn" href="{{ url_for('edit_ad', ad_id=ad.id) }}">Редактировать</a>
+            <form method="POST" action="{{ url_for('delete_ad', ad_id=ad.id) }}">
+                <button type="submit" class="btn btn-danger">Удалить</button>
+            </form>
+        </div>
+    {% endif %}
+
+    <p style="margin-top: 16px;"><a href="{{ url_for('index') }}">← Назад к списку</a></p>
 </article>
 {% endblock %}

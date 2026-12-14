@@ -13,6 +13,7 @@
             {% if ad.category %}
                 <a class="badge" href="{{ url_for('category_ads', category_id=ad.category.id) }}">{{ ad.category.name }}</a>
             {% endif %}
+            <p class="meta">Автор: {{ ad.author.username }}</p>
         </article>
     {% endfor %}
 {% else %}
