@@ -11,7 +11,7 @@
             <h3><a href="{{ url_for('ad_detail', ad_id=ad.id) }}">{{ ad.title }}</a></h3>
             <p class="price">{{ "%.2f"|format(ad.price) }} тг</p>
             {% if ad.category %}
-                <span class="badge">{{ ad.category.name }}</span>
+                <a class="badge" href="{{ url_for('category_ads', category_id=ad.category.id) }}">{{ ad.category.name }}</a>
             {% endif %}
         </article>
     {% endfor %}
