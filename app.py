@@ -25,6 +25,15 @@ def index():
     return render_template("index.html", ads=ads)
 
 
+@app.route("/category/<int:category_id>")
+def category_ads(category_id):
+    category = db.get_or_404(Category, category_id)
+    ads = db.session.scalars(
+        db.select(Ad).where(Ad.category_id == category.id).order_by(Ad.id.desc())
+    ).all()
+    return render_template("category.html", category=category, ads=ads)
+
+
 @app.route("/ad/<int:ad_id>")
 def ad_detail(ad_id):
     ad = db.get_or_404(Ad, ad_id)

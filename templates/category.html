@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Категория: {{ category.name }}{% endblock %}
+
+{% block content %}
+<h1>Категория: {{ category.name }}</h1>
+<p>Найдено объявлений: <strong>{{ ads|length }}</strong></p>
+
+{% if ads %}
+    {% for ad in ads %}
+        <article class="card">
+            <h3><a href="{{ url_for('ad_detail', ad_id=ad.id) }}">{{ ad.title }}</a></h3>
+            <p class="price">{{ "%.2f"|format(ad.price) }} тг</p>
+        </article>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p>В этой категории пока нет объявлений.</p>
+    </div>
+{% endif %}
+
+<p><a href="{{ url_for('index') }}">← Ко всем объявлениям</a></p>
+{% endblock %}

@@ -7,7 +7,7 @@
     <h1>{{ ad.title }}</h1>
     <p class="price">{{ "%.2f"|format(ad.price) }} тг</p>
     {% if ad.category %}
-        <p>Категория: <span class="badge">{{ ad.category.name }}</span></p>
+        <p>Категория: <a class="badge" href="{{ url_for('category_ads', category_id=ad.category.id) }}">{{ ad.category.name }}</a></p>
     {% endif %}
     <p>{{ ad.description }}</p>
     <p><a href="{{ url_for('index') }}">← Назад к списку</a></p>
