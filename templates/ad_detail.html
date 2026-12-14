@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ ad.title }}{% endblock %}
+
+{% block content %}
+<article class="card">
+    <h1>{{ ad.title }}</h1>
+    <p class="price">{{ "%.2f"|format(ad.price) }} тг</p>
+    {% if ad.category %}
+        <p>Категория: <span class="badge">{{ ad.category.name }}</span></p>
+    {% endif %}
+    <p>{{ ad.description }}</p>
+    <p><a href="{{ url_for('index') }}">← Назад к списку</a></p>
+</article>
+{% endblock %}

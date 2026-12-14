@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Все объявления{% endblock %}
+
+{% block content %}
+<h1>Все объявления</h1>
+
+{% if ads %}
+    {% for ad in ads %}
+        <article class="card">
+            <h3><a href="{{ url_for('ad_detail', ad_id=ad.id) }}">{{ ad.title }}</a></h3>
+            <p class="price">{{ "%.2f"|format(ad.price) }} тг</p>
+            {% if ad.category %}
+                <span class="badge">{{ ad.category.name }}</span>
+            {% endif %}
+        </article>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p>Объявлений пока нет. Будьте первым!</p>
+    </div>
+{% endif %}
+{% endblock %}
